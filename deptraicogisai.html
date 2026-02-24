@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tết Media Quiz - Cảm ơn thầy cô</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== TRANG CHỦ TẾT SIÊU SẶC SỠ ===== */
+        .tet-home {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ff3131 0%, #c41e3a 50%, #8b0000 100%);
+            overflow: hidden;
+        }
+
+        /* Pháo hoa nền */
+        .fireworks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.3) 0%, transparent 30%),
+                        radial-gradient(circle at 80% 70%, rgba(255,69,0,0.3) 0%, transparent 40%),
+                        radial-gradient(circle at 40% 80%, rgba(255,255,255,0.4) 0%, transparent 35%),
+                        radial-gradient(circle at 90% 20%, rgba(255,215,0,0.3) 0%, transparent 45%);
+            animation: sparkle 3s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Hoa mai, hoa đào bay */
+        .floating-flowers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 40px;
+            animation: float 6s infinite linear;
+            opacity: 0.7;
+        }
+
+        .flower:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .flower:nth-child(2) { left: 30%; animation-delay: 2s; font-size: 60px; }
+        .flower:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .flower:nth-child(4) { left: 70%; animation-delay: 1s; font-size: 50px; }
+        .flower:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+        @keyframes float {
+            0% { top: -10%; transform: rotate(0deg); }
+            100% { top: 110%; transform: rotate(360deg); }
+        }
+
+        /* Lì xì bay */
+        .li-xi {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: #ffd700;
+            border: 3px solid #ff3131;
+            border-radius: 10px;
+            animation: flyLixi 4s infinite ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .li-xi:nth-child(6) { left: 15%; top: 20%; animation-delay: 0s; background: #ff69b4; }
+        .li-xi:nth-child(7) { left: 85%; top: 40%; animation-delay: 1.5s; background: #ff4500; }
+        .li-xi:nth-child(8) { left: 45%; top: 70%; animation-delay: 3s; background: #32cd32; }
+
+        @keyframes flyLixi {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        /* Múa lân */
+        .lion-dance {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0,250 Q150,180 300,250 T600,200 T900,250 T1200,200 L1200,300 L0,300 Z" fill="%23ffd700" opacity="0.3"/><path d="M0,280 Q200,220 400,280 T800,240 T1200,280 L1200,300 L0,300 Z" fill="%23ff8c00" opacity="0.5"/></svg>');
+            background-size: cover;
+            background-position: bottom;
+            animation: wave 3s infinite alternate;
+        }
+
+        @keyframes wave {
+            0% { transform: scaleY(1); }
+            100% { transform: scaleY(1.1); }
+        }
+
+        .lion-head {
+            position: absolute;
+            bottom: 100px;
+            left: 10%;
+            font-size: 150px;
+            animation: bob 2s infinite;
+            filter: drop-shadow(0 20px 20px rgba(0,0,0,0.3));
+        }
+
+        .lion-head2 {
+            position: absolute;
+            bottom: 120px;
+            right: 15%;
+            font-size: 120px;
+            animation: bob 2.5s infinite reverse;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Banner chính */
+        .tet-banner {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 50px 20px;
+            text-shadow: 3px 3px 0 #ffd700, 6px 6px 0 #ff3131;
+        }
+
+        .tet-banner h1 {
+            font-size: 7em;
+            color: white;
+            margin-bottom: 20px;
+            animation: glitch 3s infinite;
+        }
+
+        .tet-banner h1 span {
+            display: inline-block;
+            animation: spin 4s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: skew(0deg); }
+            95% { transform: skew(5deg); }
+            96% { transform: skew(-5deg); }
+            97% { transform: skew(3deg); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .sub-title {
+            font-size: 2.5em;
+            color: #ffd700;
+            background: rgba(196, 30, 58, 0.8);
+            display: inline-block;
+            padding: 20px 50px;
+            border-radius: 60px;
+            backdrop-filter: blur(5px);
+            border: 5px solid white;
+            margin-top: 30px;
+            box-shadow: 0 0 30px #ffd700;
+        }
+
+        /* Nút vào quiz */
+        .start-quiz-btn {
+            position: relative;
+            z-index: 20;
+            font-size: 2em;
+            padding: 25px 80px;
+            background: linear-gradient(45deg, #ffd700, #ff8c00, #ffd700);
+            border: none;
+            border-radius: 80px;
+            color: #c41e3a;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 50px auto;
+            display: block;
+            box-shadow: 0 0 50px #ffd700, 0 10px 30px rgba(0,0,0,0.5);
+            animation: pulse 1.5s infinite;
+            border: 4px solid white;
+            transition: transform 0.3s;
+        }
+
+        .start-quiz-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 80px #ffd700;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ===== TRANG QUIZ MEDIA ===== */
+        .quiz-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border: 5px solid #ffd700;
+            position: relative;
+            z-index: 30;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-header h2 {
+            font-size: 3em;
+            color: #c41e3a;
+            text-shadow: 2px 2px 0 #ffd700;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #ffe4cc;
+            border-radius: 30px;
+            margin: 30px 0;
+            overflow: hidden;
+            border: 2px solid #ffd700;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ff8c00, #ff3131);
+            width: 20%;
+            transition: width 0.5s;
+            border-radius: 30px;
+        }
+
+        .question-box {
+            background: #fff5e6;
+            padding: 40px;
+            border-radius: 40px;
+            border: 3px solid #ffd700;
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.8em;
+            color: #c41e3a;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            font-weight: bold;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .option {
+            background: white;
+            border: 3px solid #ffd700;
+            padding: 20px;
+            border-radius: 60px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        .option.selected-correct {
+            background: #4caf50;
+            border-color: white;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .option.selected-wrong {
+            background: #f44336;
+            border-color: white;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .option-letter {
+            background: #c41e3a;
+            color: white;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .option.selected-correct .option-letter,
+        .option.selected-wrong .option-letter {
+            background: white;
+            color: #c41e3a;
+        }
+
+        .result-badge {
+            margin-left: auto;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .feedback-message {
+            text-align: center;
+            font-size: 1.5em;
+            padding: 20px;
+            border-radius: 40px;
+            margin-top: 20px;
+            animation: popIn 0.5s;
+        }
+
+        .feedback-correct {
+            background: #4caf50;
+            color: white;
+            border: 3px solid #ffd700;
+        }
+
+        .feedback-wrong {
+            background: #f44336;
+            color: white;
+            border: 3px solid #ffd700;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .btn-quiz {
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-prev {
+            background: #ffd700;
+            color: #c41e3a;
+        }
+
+        .btn-next {
+            background: #c41e3a;
+            color: white;
+        }
+
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-prev:hover, .btn-next:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .thankyou-board {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #fff5e6, #ffe4cc);
+            border-radius: 60px;
+            border: 5px solid #ffd700;
+            animation: thankyouPop 1s ease;
+        }
+
+        @keyframes thankyouPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .thankyou-board h2 {
+            font-size: 4em;
+            color: #c41e3a;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #ffd700;
+        }
+
+        .thankyou-message {
+            font-size: 2.2em;
+            color: #8b0000;
+            margin: 40px 0;
+            line-height: 1.6;
+            background: rgba(255,215,0,0.3);
+            padding: 40px;
+            border-radius: 80px;
+            border: 3px solid #ffd700;
+        }
+
+        .thankyou-footer {
+            font-size: 2em;
+            color: #c41e3a;
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .thankyou-footer span {
+            background: #ffd700;
+            padding: 15px 30px;
+            border-radius: 60px;
+            border: 3px solid white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #ffd700;
+            color: #c41e3a;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            border: 3px solid white;
+            z-index: 100;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .back-home:hover {
+            transform: scale(1.1);
+        }
+
+        .explanation {
+            font-size: 1.1em;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+        }
+
+        .english-badge {
+            background: #c41e3a;
+            color: #ffd700;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8em;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .flower-decor {
+            font-size: 3em;
+            margin: 20px;
+            display: inline-block;
+            animation: flowerSpin 5s infinite;
+        }
+
+        @keyframes flowerSpin {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Nút back home -->
+    <div class="back-home" onclick="showHome()">🏠 Về trang chủ Tết</div>
+
+    <!-- TRANG CHỦ TẾT SIÊU SẶC SỠ -->
+    <div id="homePage" class="tet-home">
+        <!-- Pháo hoa nền -->
+        <div class="fireworks"></div>
+        
+        <!-- Hoa mai, hoa đào bay -->
+        <div class="floating-flowers">
+            <div class="flower">🌸</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌼</div>
+            <div class="flower">🌸</div>
+            <div class="flower">🌺</div>
+        </div>
+
+        <!-- Lì xì bay -->
+        <div class="li-xi">🧧</div>
+        <div class="li-xi">🧧</div>
+        <div class="li-xi">🧧</div>
+
+        <!-- Múa lân -->
+        <div class="lion-dance"></div>
+        <div class="lion-head">🦁</div>
+        <div class="lion-head2">🐉</div>
+
+        <!-- Banner chính -->
+        <div class="tet-banner">
+            <h1>
+                <span>🧧</span> TẾT <span>GIÁP</span> <span>THÌN</span> <span>🐉</span>
+            </h1>
+
+            <div class="sub-title">
+                🎋 ENGLISH QUIZ ABOUT MASS MEDIA 🎋
+            </div>
+
+            <button class="start-quiz-btn" onclick="startQuiz()">
+                🎊 START ENGLISH QUIZ 🎊
+            </button>
+        </div>
+    </div>
+
+    <!-- TRANG QUIZ MEDIA (ENGLISH VERSION) -->
+    <div id="quizPage" class="quiz-container hidden">
+        <div class="quiz-header">
+            <h2>📺 WORLD MEDIA ENGLISH QUIZ <span class="english-badge">ENGLISH</span></h2>
+            <p style="font-size: 1.3em;">Choose A, B, C, or D - See results immediately!</p>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Question -->
+        <div id="questionContainer">
+            <div class="question-box">
+                <div class="question-text" id="questionText">
+                    Loading question...
+                </div>
+
+                <div class="options-grid" id="optionsContainer">
+                    <!-- Options will be inserted here -->
+                </div>
+
+                <!-- Feedback result -->
+                <div id="feedbackContainer" class="feedback-message hidden"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="quiz-footer">
+            <button class="btn-quiz btn-prev" onclick="prevQuestion()" id="prevBtn">◀ Previous</button>
+            <span id="questionCounter">Question 1/5</span>
+            <button class="btn-quiz btn-next" onclick="nextQuestion()" id="nextBtn" disabled>Next ▶</button>
+        </div>
+
+        <!-- THANK YOU PAGE (thay cho kết quả) -->
+        <div id="thankyouPage" class="thankyou-board hidden">
+            <div class="flower-decor">🌸</div>
+            <div class="flower-decor">🌺</div>
+            <div class="flower-decor">🌸</div>
+            
+            <h2>🙏 CẢM ƠN 🙏</h2>
+            
+            <div class="thankyou-message">
+                <p>Xin chân thành cảm ơn</p>
+                <p style="font-size: 1.3em; margin: 30px 0;">💝 <strong>THẦY CÔ</strong> 💝</p>
+                <p>và</p>
+                <p style="font-size: 1.3em; margin: 30px 0;">👨‍👩‍👧‍👦 <strong>CÁC BẠN</strong> 👨‍👩‍👧‍👦</p>
+                <p>đã lắng nghe bài thuyết trình về</p>
+                <p style="font-size: 1.2em; color: #c41e3a;">"Mass Media of the World"</p>
+            </div>
+            
+            <div class="thankyou-footer">
+                <span>🧧 CHÚC MỪNG NĂM MỚI 🧧</span>
+                <span>🐉 GIÁP THÌN 2024 🐉</span>
+            </div>
+            
+            <div style="margin-top: 40px; font-size: 2em;">
+                🎉 🌸 🎊 🌺 🎉
+            </div>
+            
+            <button class="btn-quiz btn-next" onclick="restartQuiz()" style="background: #ffd700; color: #c41e3a; margin-top: 40px; padding: 20px 50px; font-size: 1.5em;">
+                🧧 LÀM LẠI QUIZ 🧧
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 5 MULTIPLE CHOICE QUESTIONS ABOUT MASS MEDIA (A, B, C, D) with explanations
+        const questions = [
+            {
+                id: 1,
+                question: "Where was the world's first printed newspaper published?",
+                options: [
+                    { letter: "A", text: "China" },
+                    { letter: "B", text: "Germany" },
+                    { letter: "C", text: "Italy" },
+                    { letter: "D", text: "France" }
+                ],
+                correct: 0, // A - China
+                explanation: "✅ CORRECT! The 'Dibao' (唐報) from Tang Dynasty (618-907) was the world's first printed newspaper."
+            },
+            {
+                id: 2,
+                question: "Which of the following is the world's oldest public service broadcaster?",
+                options: [
+                    { letter: "A", text: "BBC (UK)" },
+                    { letter: "B", text: "CNN (USA)" },
+                    { letter: "C", text: "NHK (Japan)" },
+                    { letter: "D", text: "VTV (Vietnam)" }
+                ],
+                correct: 0, // A - BBC
+                explanation: "✅ CORRECT! BBC was founded in 1922 and is the oldest public service broadcaster in the world."
+            },
+            {
+                id: 3,
+                question: "Which social media platform has the largest number of users worldwide as of 2024?",
+                options: [
+                    { letter: "A", text: "Facebook" },
+                    { letter: "B", text: "YouTube" },
+                    { letter: "C", text: "TikTok" },
+                    { letter: "D", text: "Instagram" }
+                ],
+                correct: 1, // B - YouTube
+                explanation: "✅ CORRECT! YouTube has over 2.5 billion monthly active users, the most in the world."
+            },
+            {
+                id: 4,
+                question: "What is 'Broadcasting' in mass media?",
+                options: [
+                    { letter: "A", text: "Printing newspapers and magazines" },
+                    { letter: "B", text: "Transmitting audio/video content to a dispersed audience" },
+                    { letter: "C", text: "Writing online articles" },
+                    { letter: "D", text: "Creating social media posts" }
+                ],
+                correct: 1, // B - Transmitting to dispersed audience
+                explanation: "✅ CORRECT! Broadcasting is the distribution of audio or video content to a dispersed audience via electronic mass communications media."
+            },
+            {
+                id: 5,
+                question: "In 2023, which country/countries banned TikTok on government devices?",
+                options: [
+                    { letter: "A", text: "USA" },
+                    { letter: "B", text: "UK" },
+                    { letter: "C", text: "Canada" },
+                    { letter: "D", text: "All of the above" }
+                ],
+                correct: 3, // D - All of the above
+                explanation: "✅ CORRECT! The USA, UK, and Canada all banned TikTok on government devices in 2023."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let answerStatus = new Array(questions.length).fill(false);
+
+        // Show home page
+        function showHome() {
+            document.getElementById('homePage').style.display = 'block';
+            document.getElementById('quizPage').classList.add('hidden');
+        }
+
+        // Start quiz
+        function startQuiz() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('quizPage').classList.remove('hidden');
+            document.getElementById('thankyouPage').classList.add('hidden');
+            document.getElementById('questionContainer').classList.remove('hidden');
+            document.querySelector('.quiz-footer').classList.remove('hidden');
+            
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            answerStatus = new Array(questions.length).fill(false);
+            loadQuestion();
+            updateProgress();
+        }
+
+        // Load question
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionText').textContent = `Question ${currentQuestion + 1}: ${q.question}`;
+            
+            let optionsHtml = '';
+            q.options.forEach((opt, index) => {
+                let optionClass = 'option';
+                if (userAnswers[currentQuestion] !== null) {
+                    optionClass += ' disabled';
+                    if (index === userAnswers[currentQuestion]) {
+                        optionClass += index === q.correct ? ' selected-correct' : ' selected-wrong';
+                    }
+                }
+                
+                optionsHtml += `
+                    <div class="${optionClass}" onclick="selectOption(${index})">
+                        <span class="option-letter">${opt.letter}</span>
+                        <span>${opt.text}</span>
+                        ${userAnswers[currentQuestion] !== null && index === userAnswers[currentQuestion] ? 
+                            `<span class="result-badge">${index === q.correct ? '✅' : '❌'}</span>` : ''}
+                    </div>
+                `;
+            });
+            
+            document.getElementById('optionsContainer').innerHTML = optionsHtml;
+            document.getElementById('questionCounter').textContent = `Question ${currentQuestion + 1}/${questions.length}`;
+            
+            // Show feedback if answered
+            if (userAnswers[currentQuestion] !== null) {
+                showFeedback();
+            } else {
+                document.getElementById('feedbackContainer').classList.add('hidden');
+            }
+            
+            // Update Next button
+            updateNextButton();
+        }
+
+        // Select option
+        function selectOption(index) {
+            // If already answered, return
+            if (userAnswers[currentQuestion] !== null) return;
+            
+            const q = questions[currentQuestion];
+            const isCorrect = (index === q.correct);
+            
+            // Save answer
+            userAnswers[currentQuestion] = index;
+            answerStatus[currentQuestion] = isCorrect;
+            
+            // Reload question to show colors
+            loadQuestion();
+            
+            // Show feedback
+            showFeedback();
+            
+            // Update Next button
+            updateNextButton();
+        }
+
+        // Show correct/wrong feedback
+        function showFeedback() {
+            const q = questions[currentQuestion];
+            const answer = userAnswers[currentQuestion];
+            
+            if (answer === null) return;
+            
+            const isCorrect = (answer === q.correct);
+            const feedbackContainer = document.getElementById('feedbackContainer');
+            
+            let feedbackHtml = '';
+            if (isCorrect) {
+                feedbackHtml = `
+                    <div class="feedback-correct" style="padding: 20px; border-radius: 40px;">
+                        <span style="font-size: 2em;">🎉 CORRECT! 🎉</span>
+                        <div class="explanation">${q.explanation}</div>
+                    </div>
+                `;
+            } else {
+                const correctOption = q.options[q.correct];
+                feedbackHtml = `
+                    <div class="feedback-wrong" style="padding: 20px; border-radius: 40px;">
+                        <span style="font-size: 2em;">❌ WRONG! ❌</span>
+                        <div style="font-size: 1.3em; margin: 10px 0;">
+                            Correct answer: <strong>${correctOption.letter}. ${correctOption.text}</strong>
+                        </div>
+                        <div class="explanation">${q.explanation}</div>
+                    </div>
+                `;
+            }
+            
+            feedbackContainer.innerHTML = feedbackHtml;
+            feedbackContainer.classList.remove('hidden');
+        }
+
+        // Update Next button
+        function updateNextButton() {
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = '🏁 Finish';
+            } else {
+                nextBtn.textContent = 'Next ▶';
+            }
+            
+            // Enable only if current question is answered
+            nextBtn.disabled = userAnswers[currentQuestion] === null;
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+                updateProgress();
+            } else {
+                // End quiz - show thank you page
+                showThankYou();
+            }
+        }
+
+        // Previous question
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+                updateProgress();
+            }
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Show thank you page (thay vì kết quả)
+        function showThankYou() {
+            document.getElementById('questionContainer').classList.add('hidden');
+            document.querySelector('.quiz-footer').classList.add('hidden');
+            document.getElementById('thankyouPage').classList.remove('hidden');
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            answerStatus = new Array(questions.length).fill(false);
+            
+            document.getElementById('questionContainer').classList.remove('hidden');
+            document.querySelector('.quiz-footer').classList.remove('hidden');
+            document.getElementById('thankyouPage').classList.add('hidden');
+            
+            loadQuestion();
+            updateProgress();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            showHome();
+        });
+
+        // Export functions
+        window.showHome = showHome;
+        window.startQuiz = startQuiz;
+        window.selectOption = selectOption;
+        window.nextQuestion = nextQuestion;
+        window.prevQuestion = prevQuestion;
+        window.restartQuiz = restartQuiz;
+    </script>
+</body>
+</html>
